@@ -1,0 +1,18 @@
+$kind: http-request
+name: Update Status Perjalanan (Sopir / Admin)
+url: "{{baseUrl}}/api/jadwal/{{jadwalBaruId}}/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "status": "BOARDING"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Update status perjalanan berhasil (200)', function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 5000

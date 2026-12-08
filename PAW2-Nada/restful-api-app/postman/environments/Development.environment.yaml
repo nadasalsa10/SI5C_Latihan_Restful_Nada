@@ -11,6 +11,7 @@ values:
     disabled: true
   - key: base_url
     value: ''
+    disabled: true
   - key: api-key
     value: ''
     disabled: true
@@ -21,5 +22,7 @@ values:
     value: ''
   - key: api-key
     value: ''
+    disabled: true
   - key: teknisiId
     value: ''
+    disabled: true

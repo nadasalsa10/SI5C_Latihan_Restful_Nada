@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/jadwal?asal=Palembang&tujuan=Jambi"
+method: GET
+queryParams:
+  asal: Palembang
+  tujuan: Jambi
+scripts:
+  - type: afterResponse
+    code: pm.test('Cari jadwal berhasil (200)', function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 2000

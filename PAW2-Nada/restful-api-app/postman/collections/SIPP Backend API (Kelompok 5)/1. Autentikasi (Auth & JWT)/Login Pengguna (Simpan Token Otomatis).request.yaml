@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "admin@sipp.id",
+      "kataSandi": "password123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Login berhasil (200)', function () { pm.response.to.have.status(200); });
+      const res = pm.response.json();
+      if (res.token) { pm.collectionVariables.set('token', res.token); }
+    language: text/javascript
+order: 4000

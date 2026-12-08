@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "nama": "Budi Santoso",
+      "email": "budi_{{$timestamp}}_{{$randomInt}}@example.com",
+      "kataSandi": "password123",
+      "peran": "penumpang",
+      "telepon": "081234567890"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Register Penumpang berhasil (201)', function () { pm.response.to.have.status(201); });
+    language: text/javascript
+order: 1000

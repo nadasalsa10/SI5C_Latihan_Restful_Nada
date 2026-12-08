@@ -6,6 +6,7 @@ workspace:
 cloudResources:
   collections:
     ../postman/collections/Sepak Bola: 58421786-cfc0a4a5-2e43-40e9-9b7c-f8aebc70daf8
+    ../postman/collections/SIPP Backend API (Kelompok 5): 415882aa-4c1a-4021-b12c-631220440f20
   environments:
     ../postman/environments/Development.environment.yaml: 58421786-a81b256f-61bc-4a06-b0d0-6a9aca8d5be4
     ../postman/environments/Production.environment.yaml: 58421786-2fab37b5-728d-4a1b-97cf-8cb2954d248d

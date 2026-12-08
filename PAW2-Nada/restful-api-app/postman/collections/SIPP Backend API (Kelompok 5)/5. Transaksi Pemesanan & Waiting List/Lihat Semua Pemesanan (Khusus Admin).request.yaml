@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/pemesanan"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: pm.test('Ambil semua pemesanan berhasil (200)', function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 9000

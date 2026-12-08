@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/pemesanan/{{pemesananId}}/bayar"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "metode": "QRIS"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Konfirmasi pembayaran berhasil (200)', function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 4000

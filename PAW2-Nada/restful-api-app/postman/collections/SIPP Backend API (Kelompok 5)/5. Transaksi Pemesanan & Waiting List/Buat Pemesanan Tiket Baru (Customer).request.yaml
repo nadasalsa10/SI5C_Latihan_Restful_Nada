@@ -1,0 +1,32 @@
+$kind: http-request
+url: "{{baseUrl}}/api/pemesanan"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "jadwalId": "{{jadwalBaruId}}",
+      "tipePerjalanan": "SEKALI_JALAN",
+      "metodePembayaran": "QRIS",
+      "penumpang": [
+        {
+          "nama": "Budi Santoso",
+          "telepon": "081234567890",
+          "nomorKursi": "1A"
+        }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Buat pemesanan berhasil (201)', function () { pm.response.to.have.status(201); });
+      const res = pm.response.json();
+      if (res.data) {
+        pm.collectionVariables.set('pemesananId', res.data._id);
+        pm.collectionVariables.set('kodeTiket', res.data.kodePemesanan);
+      }
+    language: text/javascript
+order: 1000

@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/rute"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "asal": "Palembang",
+      "tujuan": "Prabumulih",
+      "jarakKm": 95,
+      "durasiMenit": 120,
+      "hargaDasar": 85000,
+      "aktif": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Tambah rute berhasil (201)', function () { pm.response.to.have.status(201); });
+      const res = pm.response.json();
+      if (res.data && res.data._id) { pm.collectionVariables.set('ruteId', res.data._id); }
+    language: text/javascript
+order: 2000

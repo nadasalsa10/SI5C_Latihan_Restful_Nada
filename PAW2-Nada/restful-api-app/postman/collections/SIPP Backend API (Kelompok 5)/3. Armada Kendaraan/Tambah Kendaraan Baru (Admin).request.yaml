@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/kendaraan"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "nama": "Toyota Hiace Test",
+      "tipe": "Executive Van",
+      "platNomor": "BG {{$randomInt}} TS",
+      "kapasitas": 12,
+      "fasilitas": ["AC", "Reclining Seats", "USB Charger"],
+      "status": "AKTIF"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Tambah kendaraan berhasil (201)', function () { pm.response.to.have.status(201); });
+      const res = pm.response.json();
+      if (res.data && res.data._id) { pm.collectionVariables.set('kendaraanId', res.data._id); }
+    language: text/javascript
+order: 2000

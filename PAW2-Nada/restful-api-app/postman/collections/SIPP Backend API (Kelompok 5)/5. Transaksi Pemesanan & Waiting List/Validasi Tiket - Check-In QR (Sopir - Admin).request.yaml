@@ -1,0 +1,18 @@
+$kind: http-request
+name: Validasi Tiket / Check-In QR (Sopir / Admin)
+url: "{{baseUrl}}/api/pemesanan/validasi"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "kodePemesanan": "{{kodeTiket}}"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Validasi check-in QR berhasil (200)', function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 5000

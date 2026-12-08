@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/pemesanan/waiting-list"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "jadwalId": "{{jadwalBaruId}}",
+      "jumlahPenumpang": 1,
+      "catatan": "Mohon info jika ada kursi batal"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Gabung waiting list berhasil (201)', function () { pm.response.to.have.status(201); });
+    language: text/javascript
+order: 7000

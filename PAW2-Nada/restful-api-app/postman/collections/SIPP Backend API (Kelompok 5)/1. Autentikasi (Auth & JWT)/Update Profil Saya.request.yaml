@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/profil"
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "nama": "Admin SIPP",
+      "telepon": "081234567800"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Update profil berhasil (200)', function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 6000

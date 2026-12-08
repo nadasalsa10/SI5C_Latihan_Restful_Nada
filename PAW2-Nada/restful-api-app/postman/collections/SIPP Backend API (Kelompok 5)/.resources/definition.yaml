@@ -1,0 +1,14 @@
+$kind: collection
+description: Koleksi request Postman lengkap untuk pengujian RESTful API SIPP (Sistem Informasi Pemesanan Pulang Pergi).
+variables:
+  baseUrl: http://localhost:3000
+  token: ""
+  ruteId: ""
+  ruteAktifId: ""
+  kendaraanId: ""
+  kendaraanAktifId: ""
+  sopirAktifId: ""
+  jadwalBaruId: ""
+  jadwalCadanganId: ""
+  pemesananId: ""
+  kodeTiket: ""

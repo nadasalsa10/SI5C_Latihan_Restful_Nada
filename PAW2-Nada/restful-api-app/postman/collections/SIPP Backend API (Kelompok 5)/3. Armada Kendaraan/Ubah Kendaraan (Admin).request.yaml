@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/kendaraan/{{kendaraanId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "status": "PERAWATAN"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Ubah kendaraan berhasil (200)', function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 4000
